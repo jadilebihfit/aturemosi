@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /akseslms
 Disallow: /ebook/
+Disallow: /kelas/
 Allow: /
