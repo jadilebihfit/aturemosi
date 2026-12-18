@@ -177,9 +177,9 @@ const ATUR = {
   hargaNanti: 'Rp399.000',     // harga setelah itu. Halaman ganti sendiri pas tanggalnya, harga di checkout HARUS ikut diganti
   mulaiNanti: '2027-01-01',    // tanggal harga baru mulai (jam 00.00 WIB)
   ket: '',                     // contoh: 'Sekali bayar'
-  checkout: '',   // link halaman checkout. Kosong = harga tampil, tombolnya "Segera dibuka"
+  checkout: '/checkout',   // link halaman checkout. Kosong = harga tampil, tombolnya "Segera dibuka"
   wa: '',         // contoh: '6281234567890'
-  pixel: ''       // ID Meta Pixel buat Atur Emosi
+  pixel: '1540487164851975'   // harus sama dengan PIXEL di checkout.html. ID Meta Pixel buat Atur Emosi
 };
 // ===========================================================================
 {
@@ -202,11 +202,14 @@ if (promo) $('#promo').innerHTML = `<b>${harga}</b> sampai ${tgl(-1)}, habis itu
 if (siap) {
   const u = new URL(ATUR.checkout, location.href); new URLSearchParams(ekor).forEach((v, k) => u.searchParams.set(k, v));   // utm & fbclid ikut ke checkout
   document.body.classList.add('ada-beli');
-  $('#bayar').innerHTML = kotakHarga + `<a class="btn beli">Beli sekarang</a><p>Habis bayar, kamu dapat link buat masuk ke kelasnya.</p>`;
-  $$('.beli').forEach(a => { if (a.closest('#bayar,.lekat')) { a.href = u; a.addEventListener('click', () => window.fbq && fbq('track', 'InitiateCheckout')); } });
+  $('#bayar').innerHTML = kotakHarga + `<a class="btn beli">Beli sekarang</a><p>Habis bayar, kamu dapat link kelas dan kode aksesnya.</p>`;
+  $$('.beli').forEach(a => { if (a.closest('#bayar,.lekat')) { a.href = u; } });
+  // begitu harga mau kelihatan atau tombol beli disentuh, file form checkout diunduh duluan, jadi pas dibuka formnya udah siap
+  let hangat = false; const siapin = () => { if (hangat || navigator.connection?.saveData) return; hangat = true; for (const [href, as] of [[u.pathname, 'document'], ['https://cache.form.id/embed-form.js', 'script'], ['https://lebihfit.form.id/app.js', 'script'], ['https://lebihfit.form.id/css/app.css', 'style']]) document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href, as })); };
+  if (location.protocol !== 'file:') { new IntersectionObserver((E, o) => E.some(x => x.isIntersecting) && (siapin(), o.disconnect()), { rootMargin: '1200px' }).observe($('#harga')); $$('.beli').forEach(a => ['pointerover', 'touchstart', 'focus'].forEach(k => a.addEventListener(k, siapin, { once: true, passive: true }))); }
 } else { $('#bayar').innerHTML = (harga ? kotakHarga : '') + '<span class="btn tutup">Segera dibuka</span>'; }
 if (ATUR.wa) { $('#wa').hidden = false; $('#wa a').href = 'https://wa.me/' + ATUR.wa; }
-if (ATUR.pixel) { const f = window.fbq = function () { f.callMethod ? f.callMethod(...arguments) : f.queue.push(arguments); }; window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = []; const s = document.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.append(s); fbq('init', ATUR.pixel); fbq('track', 'PageView'); fbq('track', 'ViewContent'); }
+if (ATUR.pixel && location.protocol !== 'file:') { const f = window.fbq = function () { f.callMethod ? f.callMethod(...arguments) : f.queue.push(arguments); }; window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = []; f.disablePushState = true; const s = document.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.append(s); fbq('init', ATUR.pixel); fbq('track', 'PageView'); fbq('track', 'ViewContent', { content_name: 'Atur Emosi', content_type: 'product', value: +harga.replace(/\D/g, ''), currency: 'IDR' }); }
 
 // contoh langkah anak ngamuk
 let x = Object.keys(SOS)[0], n = 0;
