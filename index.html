@@ -75,21 +75,21 @@ footer{padding:2.2rem var(--sisi) 2.6rem;display:grid;gap:.5rem;font-size:.95rem
  .alat>img{min-height:0;height:auto;aspect-ratio:4/3}
  .geser{display:flex}.kartu4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1.25rem;padding-inline:1.25rem;scroll-padding-inline:1.25rem;scrollbar-width:none}.kartu4>article{flex:0 0 min(17rem,74vw);scroll-snap-align:start}.harga{padding:2rem .85rem}.tiket{border-radius:1.5rem}.paket{padding:1.75rem 1.25rem}.pajang{min-height:0;aspect-ratio:1}.pajang img:first-child{top:1.5rem;transform:none}.pajang .ke{min-height:4rem}.pajang img+img{bottom:5.2rem}.rak{gap:3rem}.kipas{max-width:24rem}
  .akhir div{padding:3rem 1.25rem 2rem}.akhir img{height:auto}
- .ada-beli .lekat{display:block;position:sticky;bottom:0;z-index:8;padding:.7rem 1.25rem calc(.7rem + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -1px 0 rgba(30,42,58,.12)}.lekat .btn{display:block}
+ .ada-beli .lekat{transition:transform .2s,visibility .2s;display:block;position:sticky;bottom:0;z-index:8;padding:.7rem 1.25rem calc(.7rem + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -1px 0 rgba(30,42,58,.12)}.lekat .btn{display:block}.di-kartu .lekat{transform:translateY(100%);visibility:hidden}
 }
 @media(max-width:860px){.intip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){header{gap:.6rem}.logo{font-size:1.05rem;gap:.45rem}.logo img{width:2.1rem;height:2.1rem}header .btn{font-size:.9rem;padding:.75rem .9rem}.hero .btn,.bayar .btn{width:100%}.pasang div{gap:.8rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.pajang .ke svg{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.pajang .ke svg,.ada-beli .lekat{transition:none}}
 .ws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2.25rem)}.ws figure{margin:0}.ws img{width:100%;height:auto;border-radius:1.25rem;display:block}.ws figcaption{padding-top:.9rem;line-height:1.5}.ws b{display:block;font-size:1.15rem}@media(max-width:700px){.ws{grid-template-columns:1fr;gap:1.75rem}}
 </style>
 </head>
 <body>
-<header id="atas"><a class="logo" href="#atas" aria-label="Atur Emosi, ke atas"><img src="aset/logo.webp" width="192" height="192" alt="">Atur Emosi</a><a href="#coba">Coba</a><a href="#kelas">Kelas</a><a href="#worksheet">Worksheet</a><a href="#ebook">Ebook</a><a href="#harga">Harga</a><a class="btn beli" href="/checkout">Beli sekarang</a></header>
+<header id="atas"><a class="logo" href="#atas" aria-label="Atur Emosi, ke atas"><img src="aset/logo.webp" width="192" height="192" alt="">Atur Emosi</a><a href="#coba">Coba</a><a href="#kelas">Kelas</a><a href="#worksheet">Worksheet</a><a href="#ebook">Ebook</a><a href="#harga">Harga</a><a class="btn beli" href="#harga">Beli sekarang</a></header>
 <main>
 <section class="hero">
  <div><h1>Adik ngamuk. Kakak banting pintu. Harus bilang apa?</h1>
  <p>Atur Emosi ngasih kalimat dan latihannya sebelum kejadian. Ada kelas Anak, kelas Remaja, dan Teen DBT buat remaja yang emosinya sering meledak. Ayah Bunda juga punya kelasnya sendiri.</p>
- <div class="aksi"><a class="btn beli" href="/checkout">Beli sekarang</a><a href="#coba">Coba dulu, gratis</a></div>
+ <div class="aksi"><a class="btn beli" href="#harga">Beli sekarang</a><a href="#coba">Coba dulu, gratis</a></div>
  <p class="kecil">54 pelajaran, 48 worksheet, dan 9 ebook dalam 4 kelas.<span id="promo"></span></p></div>
  <div class="adegan"><figure><img src="aset/o0.webp" alt="Anak tiduran sambil nangis di lorong toko, Bunda jongkok di sebelahnya" fetchpriority="high"><p class="ucap"><small>Bilang begini</small>Kamu pengen banget permen itu ya.</p><figcaption>Anak</figcaption></figure><figure><img src="aset/raka_kesel.webp" alt="Remaja pakai headphone, mukanya kesel"><figcaption>Remaja</figcaption></figure><figure><img src="aset/e3.webp" alt="Makhluk merah yang lagi meledak marah"><figcaption>Teen DBT</figcaption></figure></div>
 </section>
@@ -165,10 +165,10 @@ footer{padding:2.2rem var(--sisi) 2.6rem;display:grid;gap:.5rem;font-size:.95rem
  </div>
 </section>
 
-<section class="akhir"><div><h2>Nanti sore bisa ada yang kesel lagi. Kali ini kalimatnya udah ada.</h2><a class="btn beli" href="/checkout">Beli sekarang</a></div><img src="aset/beranda.webp" loading="lazy" alt="Keluarga duduk bareng di bukit rumput"></section>
+<section class="akhir"><div><h2>Nanti sore bisa ada yang kesel lagi. Kali ini kalimatnya udah ada.</h2><a class="btn beli" href="#harga">Beli sekarang</a></div><img src="aset/beranda.webp" loading="lazy" alt="Keluarga duduk bareng di bukit rumput"></section>
 </main>
 <footer><b>Atur Emosi</b><p>Bahan belajar buat keluarga. Bukan terapi dan bukan diagnosis. Kalau khawatir sama kondisi anak atau diri sendiri, ngobrol sama dokter atau psikolog.</p><p id="wa" hidden><a>Tanya lewat WhatsApp</a></p></footer>
-<div class="lekat"><a class="btn beli" href="/checkout">Beli sekarang</a></div>
+<div class="lekat"><a class="btn beli" href="#harga">Beli sekarang</a></div>
 
 <script>
 // ===== ATUR DI SINI (sumber/lp.html, terus jalanin: node bangun-lp.js) =====
@@ -203,10 +203,12 @@ if (siap) {
   const u = new URL(ATUR.checkout, location.href); new URLSearchParams(ekor).forEach((v, k) => u.searchParams.set(k, v));   // utm & fbclid ikut ke checkout
   document.body.classList.add('ada-beli');
   $('#bayar').innerHTML = kotakHarga + `<a class="btn beli">Beli sekarang</a><p>Habis bayar, kamu dapat link kelas dan kode aksesnya.</p>`;
-  $$('.beli').forEach(a => { a.href = u; });
+  $$('#bayar .beli,.pajang').forEach(a => { a.href = u; });   // cuma yang di dalam kartu yang ke checkout, tombol lain ngegeser ke kartunya
+  // bar bawah di HP disembunyiin selama kartunya kelihatan, soalnya tombolnya ngarah ke situ juga
+  new IntersectionObserver(E => document.body.classList.toggle('di-kartu', E.at(-1).isIntersecting), { rootMargin: '-25% 0px' }).observe($('.tiket'));
   // begitu harga mau kelihatan atau tombol beli disentuh, file form checkout diunduh duluan, jadi pas dibuka formnya udah siap
   let hangat = false; const siapin = () => { if (hangat || navigator.connection?.saveData) return; hangat = true; for (const [href, as] of [[u.pathname, 'document'], ['https://cache.form.id/embed-form.js', 'script'], ['https://lebihfit.form.id/app.js', 'script'], ['https://lebihfit.form.id/css/app.css', 'style']]) document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href, as })); };
-  if (location.protocol !== 'file:') { addEventListener('load', () => setTimeout(() => /^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType) || siapin(), 1500)); new IntersectionObserver((E, o) => E.some(x => x.isIntersecting) && (siapin(), o.disconnect()), { rootMargin: '1200px' }).observe($('#harga')); $$('.beli').forEach(a => ['pointerover', 'touchstart', 'focus'].forEach(k => a.addEventListener(k, siapin, { once: true, passive: true }))); }
+  if (location.protocol !== 'file:') { new IntersectionObserver((E, o) => E.some(x => x.isIntersecting) && (siapin(), o.disconnect()), { rootMargin: '1200px' }).observe($('#harga')); $$('.beli').forEach(a => ['pointerover', 'touchstart', 'focus'].forEach(k => a.addEventListener(k, siapin, { once: true, passive: true }))); }
 } else { $('#bayar').innerHTML = (harga ? kotakHarga : '') + '<span class="btn tutup">Segera dibuka</span>'; }
 if (ATUR.wa) { $('#wa').hidden = false; $('#wa a').href = 'https://wa.me/' + ATUR.wa; }
 if (ATUR.pixel && location.protocol !== 'file:') { const f = window.fbq = function () { f.callMethod ? f.callMethod(...arguments) : f.queue.push(arguments); }; window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = []; f.disablePushState = true; const s = document.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.append(s); fbq('init', ATUR.pixel); fbq('track', 'PageView'); fbq('track', 'ViewContent', { content_name: 'Atur Emosi', content_type: 'product', value: +harga.replace(/\D/g, ''), currency: 'IDR' }); }
