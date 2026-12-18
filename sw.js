@@ -1,4 +1,4 @@
-const C = 'aturemosi-1797598365742';
+const C = 'aturemosi-1797599314753';
 addEventListener('install', e => { skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/akseslms', '/kelas/isi.bin', '/ikon/ikon-192.png']))); });
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => clients.claim())));
 addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
