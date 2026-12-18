@@ -33,7 +33,7 @@ header{position:sticky;top:0;z-index:9;background:#fff;display:flex;align-items:
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);background:#FFE5DB}
 .hero>div:first-child{display:grid;align-content:center;justify-items:start;gap:1.4rem;padding:clamp(2.5rem,5vw,5.5rem) clamp(1.5rem,3.5vw,4.5rem) clamp(2.5rem,5vw,5.5rem) var(--sisi)}
 .hero p{font-size:1.15rem;max-width:34em}.aksi{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.5rem}.aksi a:not(.btn){font-weight:700;padding:.6rem 0}.hero .kecil{font-size:.95rem;font-weight:700;color:#7A3A2A}
-.adegan{display:grid;place-items:center;min-height:min(44rem,calc(100vh - 4.25rem));padding:1.5rem clamp(1rem,2.5vw,3rem) 1.5rem 0}.adegan img{width:100%;height:auto;max-height:min(58rem,calc(100vh - 7rem));object-fit:contain}
+.adegan{display:grid;place-items:center;padding:2.5rem var(--sisi) 2.5rem 0}.adegan img{width:100%;height:auto;max-width:40rem}
 
 .pil{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.25rem}.pil button{min-height:44px;padding:.6rem 1.15rem;border-radius:99px;background:#F1F4F7;font-weight:700}.pil button[aria-pressed=true]{background:var(--ink);color:#fff}
 .alat{display:grid;grid-template-columns:1.12fr 1fr;border-radius:1.75rem;overflow:hidden;background:#F1F4F7}.alat>img{height:100%;min-height:26rem}.alat>div{display:flex;flex-direction:column;gap:1.1rem;padding:clamp(1.4rem,2.6vw,2.6rem)}
@@ -71,7 +71,7 @@ footer{padding:2.2rem var(--sisi) 2.6rem;display:grid;gap:.5rem;font-size:.95rem
 @media(max-width:860px){
  header{gap:1rem}header a:not(.btn,.logo){display:none}
  .hero,.alat,.sebab,.dua,.tiket,.tanya,.akhir,.komik,.rak,.spill .kol{grid-template-columns:minmax(0,1fr)}
- .hero>div:first-child{padding:2rem 1.25rem 1.8rem;gap:1.1rem}.hero p{font-size:1.05rem}.adegan{min-height:0;padding:0 .75rem 1.5rem}.adegan img{max-height:none;max-width:40rem}
+ .hero>div:first-child{padding:2rem 1.25rem 1.8rem;gap:1.1rem}.hero p{font-size:1.05rem}.adegan{padding:0 1.25rem 2rem}.adegan img{max-width:34rem}
  .alat>img{min-height:0;height:auto;aspect-ratio:4/3}
  .geser{display:flex}.kartu4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1.25rem;padding-inline:1.25rem;scroll-padding-inline:1.25rem;scrollbar-width:none}.kartu4>article{flex:0 0 min(17rem,74vw);scroll-snap-align:start}.harga{padding:2rem .85rem}.tiket{border-radius:1.5rem}.paket{padding:1.75rem 1.25rem}.pajang{min-height:0;aspect-ratio:1}.pajang img:first-child{top:1.5rem;transform:none}.pajang .ke{min-height:4rem}.pajang img+img{bottom:5.2rem}.rak{gap:3rem}.kipas{max-width:24rem}
  .akhir div{padding:3rem 1.25rem 2rem}.akhir img{height:auto}
@@ -91,7 +91,7 @@ footer{padding:2.2rem var(--sisi) 2.6rem;display:grid;gap:.5rem;font-size:.95rem
  <p>Atur Emosi ngasih kalimat dan latihannya sebelum kejadian. Ada kelas Anak, kelas Remaja, dan Teen DBT buat remaja yang emosinya sering meledak. Ayah Bunda juga punya kelasnya sendiri.</p>
  <div class="aksi"><a class="btn beli" href="#harga">Beli sekarang</a><a href="#coba">Coba dulu, gratis</a></div>
  <p class="kecil">54 pelajaran, 48 worksheet, dan 9 ebook dalam 4 kelas.<span id="promo"></span></p></div>
- <picture class="adegan"><source media="(max-width:860px)" srcset="aset/layar-isi-hp.webp" width="800" height="850"><img src="aset/layar-isi.webp" width="1200" height="1060" fetchpriority="high" alt="Semua isi Atur Emosi: 54 pelajaran di laptop dan HP, 48 worksheet, dan sampul 9 ebook"></picture>
+ <div class="adegan"><img src="aset/layar-isi.webp" width="1200" height="800" fetchpriority="high" alt="Tampilan Atur Emosi: kelas di laptop, worksheet di HP, dan tiga sampul ebook"></div>
 </section>
 
 <section class="pita" id="coba">
