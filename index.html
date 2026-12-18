@@ -57,9 +57,9 @@ header{position:sticky;top:0;z-index:9;background:#fff;display:flex;align-items:
 
 .dua{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem)}.dua h3{font-size:1.45rem;margin-bottom:1rem}.dua li{position:relative;padding:.55rem 0 .55rem 2.1rem}.dua svg{position:absolute;left:0;top:.8rem;width:1.3rem;height:1.3rem}
 
-.harga{background:var(--kuning);color:#33260A;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;overflow:hidden}.paket{padding:clamp(3rem,5vw,5.5rem) clamp(1.5rem,3.5vw,4rem) clamp(3rem,5vw,5.5rem) var(--sisi)}.paket ul{display:grid;gap:.6rem;margin:1.4rem 0 1.8rem}.paket li{position:relative;padding-left:2rem;font-weight:600}.paket li svg{position:absolute;left:0;top:.25rem;width:1.25rem;height:1.25rem}
-.bayar{display:grid;gap:.9rem;justify-items:start}.bayar .angka{font-size:clamp(3rem,2rem + 3.4vw,5rem);font-weight:800;letter-spacing:-.045em;line-height:1}.batas{max-width:34ch;font-size:1.05rem}#promo{display:block;margin-top:.15rem}.bayar .btn{font-size:1.15rem;padding-inline:2.4rem}.bayar .btn.tutup{background:#33260A;cursor:default}
-.pajang{position:relative;align-self:stretch;min-height:30rem}.pajang img{position:absolute;height:auto;box-shadow:0 24px 60px rgba(70,45,0,.3)}.pajang img:first-child{width:115%;left:4%;top:50%;transform:translateY(-54%);border-radius:1.1rem}.pajang img+img{width:25%;left:0;bottom:7%;border-radius:1.3rem}
+.harga{background:var(--kuning);padding:clamp(2.5rem,5vw,5.5rem) var(--sisi)}.tiket{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:#fff;border-radius:2rem;overflow:hidden;box-shadow:0 1.5rem 3.5rem rgba(70,45,0,.2)}.paket{padding:clamp(1.75rem,3.5vw,3.75rem)}.paket li svg{color:#1C7A4C}.paket ul{display:grid;gap:.6rem;margin:1.4rem 0 1.8rem}.paket li{position:relative;padding-left:2rem;font-weight:600}.paket li svg{position:absolute;left:0;top:.25rem;width:1.25rem;height:1.25rem}
+.bayar{display:grid;gap:.9rem;justify-items:start}.bayar .angka{font-size:clamp(3rem,2rem + 3.4vw,5rem);font-weight:800;letter-spacing:-.045em;line-height:1}.batas{max-width:34ch;font-size:1.05rem}#promo{display:block;margin-top:.15rem}.bayar .btn{font-size:1.15rem;padding-inline:2.4rem}.bayar .btn.tutup{background:var(--ink);cursor:default}.bayar{border-top:1px solid #D5DCE5;padding-top:1.6rem}
+.pajang{position:relative;display:block;min-height:32rem;overflow:hidden;background:#FFEDB8;text-decoration:none}.pajang .ke{position:absolute;inset:auto 0 0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.75rem;padding:.9rem clamp(1.25rem,2.5vw,2.25rem);background:var(--ink);color:#fff;font-weight:800;font-size:1.15rem;line-height:1.25}.pajang .ke svg{flex:none;width:1.6rem;height:1.6rem;transition:transform .2s}.pajang:hover .ke svg{transform:translateX(.35rem)}.pajang:focus-visible{outline:4px solid var(--ink);outline-offset:-4px}.pajang img{position:absolute;height:auto;box-shadow:0 24px 60px rgba(70,45,0,.3)}.pajang img:first-child{width:118%;left:13%;top:calc(50% - 2.4rem);transform:translateY(-54%);border-radius:1.1rem}.pajang img+img{width:min(30%,13rem);left:6%;bottom:6.75rem;border-radius:1.3rem}
 .geser{display:none;gap:.6rem;margin:-.8rem 0 1.2rem}.geser button{width:3rem;height:3rem;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}.geser button:disabled{background:#D5DCE5;color:#7B879A;cursor:default}.geser svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .rapat{white-space:nowrap}
 .sebab{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem clamp(2rem,5vw,5rem);align-items:center}.sebab h2{font-size:clamp(2rem,1.2rem + 2.6vw,3.4rem)}.sebab p{font-size:1.15rem;color:#E3E8F0;max-width:46ch}.tunda{margin-top:.9rem;font-size:1.1rem;max-width:40ch}
@@ -70,26 +70,26 @@ footer{padding:2.2rem var(--sisi) 2.6rem;display:grid;gap:.5rem;font-size:.95rem
 
 @media(max-width:860px){
  header{gap:1rem}header a:not(.btn,.logo){display:none}
- .hero,.alat,.sebab,.dua,.harga,.tanya,.akhir,.komik,.rak,.spill .kol{grid-template-columns:minmax(0,1fr)}
+ .hero,.alat,.sebab,.dua,.tiket,.tanya,.akhir,.komik,.rak,.spill .kol{grid-template-columns:minmax(0,1fr)}
  .hero>div:first-child{padding:2rem 1.25rem 1.8rem;gap:1.1rem}.hero p{font-size:1.05rem}.adegan{min-height:0;aspect-ratio:1/1.12;grid-template:1.45fr 1fr/1fr 1fr}.adegan figure:first-child{grid-row:auto;grid-column:1/3}.adegan figure:first-child img{object-position:50% 60%}.adegan .ucap{left:.8rem;top:.8rem;max-width:12.5rem;font-size:1.05rem;padding:.7rem .95rem}.adegan figcaption{left:.7rem;bottom:.7rem;font-size:.85rem}
  .alat>img{min-height:0;height:auto;aspect-ratio:4/3}
- .geser{display:flex}.kartu4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1.25rem;padding-inline:1.25rem;scroll-padding-inline:1.25rem;scrollbar-width:none}.kartu4>article{flex:0 0 min(17rem,74vw);scroll-snap-align:start}.paket{padding:3rem 1.25rem 2.6rem}.pajang{min-height:0;aspect-ratio:1.45}.rak{gap:3rem}.kipas{max-width:24rem}
+ .geser{display:flex}.kartu4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-1.25rem;padding-inline:1.25rem;scroll-padding-inline:1.25rem;scrollbar-width:none}.kartu4>article{flex:0 0 min(17rem,74vw);scroll-snap-align:start}.harga{padding:2rem .85rem}.tiket{border-radius:1.5rem}.paket{padding:1.75rem 1.25rem}.pajang{min-height:0;aspect-ratio:1}.pajang img:first-child{top:1.5rem;transform:none}.pajang .ke{min-height:4rem}.pajang img+img{bottom:5.2rem}.rak{gap:3rem}.kipas{max-width:24rem}
  .akhir div{padding:3rem 1.25rem 2rem}.akhir img{height:auto}
  .ada-beli .lekat{display:block;position:sticky;bottom:0;z-index:8;padding:.7rem 1.25rem calc(.7rem + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -1px 0 rgba(30,42,58,.12)}.lekat .btn{display:block}
 }
 @media(max-width:860px){.intip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){header{gap:.6rem}.logo{font-size:1.05rem;gap:.45rem}.logo img{width:2.1rem;height:2.1rem}header .btn{font-size:.9rem;padding:.75rem .9rem}.hero .btn,.bayar .btn{width:100%}.pasang div{gap:.8rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.pajang .ke svg{transition:none}}
 .ws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2.25rem)}.ws figure{margin:0}.ws img{width:100%;height:auto;border-radius:1.25rem;display:block}.ws figcaption{padding-top:.9rem;line-height:1.5}.ws b{display:block;font-size:1.15rem}@media(max-width:700px){.ws{grid-template-columns:1fr;gap:1.75rem}}
 </style>
 </head>
 <body>
-<header id="atas"><a class="logo" href="#atas" aria-label="Atur Emosi, ke atas"><img src="aset/logo.webp" width="192" height="192" alt="">Atur Emosi</a><a href="#coba">Coba</a><a href="#kelas">Kelas</a><a href="#worksheet">Worksheet</a><a href="#ebook">Ebook</a><a href="#harga">Harga</a><a class="btn beli" href="#harga">Beli sekarang</a></header>
+<header id="atas"><a class="logo" href="#atas" aria-label="Atur Emosi, ke atas"><img src="aset/logo.webp" width="192" height="192" alt="">Atur Emosi</a><a href="#coba">Coba</a><a href="#kelas">Kelas</a><a href="#worksheet">Worksheet</a><a href="#ebook">Ebook</a><a href="#harga">Harga</a><a class="btn beli" href="/checkout">Beli sekarang</a></header>
 <main>
 <section class="hero">
  <div><h1>Adik ngamuk. Kakak banting pintu. Harus bilang apa?</h1>
  <p>Atur Emosi ngasih kalimat dan latihannya sebelum kejadian. Ada kelas Anak, kelas Remaja, dan Teen DBT buat remaja yang emosinya sering meledak. Ayah Bunda juga punya kelasnya sendiri.</p>
- <div class="aksi"><a class="btn beli" href="#harga">Beli sekarang</a><a href="#coba">Coba dulu, gratis</a></div>
+ <div class="aksi"><a class="btn beli" href="/checkout">Beli sekarang</a><a href="#coba">Coba dulu, gratis</a></div>
  <p class="kecil">54 pelajaran, 48 worksheet, dan 9 ebook dalam 4 kelas.<span id="promo"></span></p></div>
  <div class="adegan"><figure><img src="aset/o0.webp" alt="Anak tiduran sambil nangis di lorong toko, Bunda jongkok di sebelahnya" fetchpriority="high"><p class="ucap"><small>Bilang begini</small>Kamu pengen banget permen itu ya.</p><figcaption>Anak</figcaption></figure><figure><img src="aset/raka_kesel.webp" alt="Remaja pakai headphone, mukanya kesel"><figcaption>Remaja</figcaption></figure><figure><img src="aset/e3.webp" alt="Makhluk merah yang lagi meledak marah"><figcaption>Teen DBT</figcaption></figure></div>
 </section>
@@ -131,7 +131,7 @@ footer{padding:2.2rem var(--sisi) 2.6rem;display:grid;gap:.5rem;font-size:.95rem
  <div class="intip"><img src="aset/ebook/a3-hal32.jpg" alt="Contoh halaman dalam ebook" loading="lazy"><img src="aset/ebook/a3-hal33.jpg" alt="Contoh halaman dalam ebook" loading="lazy"><img src="aset/ebook/d2-hal35.jpg" alt="Contoh halaman dalam ebook" loading="lazy"><img src="aset/ebook/d2-hal52.jpg" alt="Contoh halaman dalam ebook" loading="lazy"><img src="aset/ebook/m1-hal38.jpg" alt="Contoh halaman dalam ebook" loading="lazy"><img src="aset/ebook/m1-hal41.jpg" alt="Contoh halaman dalam ebook" loading="lazy"></div>
 </section>
 
-<section class="harga" id="harga">
+<section class="harga" id="harga"><div class="tiket">
  <div class="paket"><h2>Malam ini baca satu kejadian. Besok kalimatnya udah siap.</h2><p class="tunda">Kalau ditunda, besok tetap ada yang ngamuk atau banting pintu, dan kamu mikir di tempat lagi.</p><ul>
   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>54 pelajaran bergambar di 4 kelas</li>
   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>48 worksheet digital, bisa dicetak juga</li>
@@ -140,8 +140,8 @@ footer{padding:2.2rem var(--sisi) 2.6rem;display:grid;gap:.5rem;font-size:.95rem
   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>6 simulasi obrolan, kuis, dan alat nenangin diri</li>
   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Dibuka lewat browser di HP atau laptop</li></ul>
   <div class="bayar" id="bayar"></div></div>
- <div class="pajang"><img src="aset/layar-laptop.webp" width="1360" height="850" loading="lazy" alt="Tampilan kelas Remaja di laptop"><img src="aset/layar-hp1.webp" width="585" height="1200" loading="lazy" alt="Pelajaran Tahan dulu di HP"></div>
-</section>
+ <a class="pajang beli" href="/checkout"><img src="aset/layar-laptop.webp" width="1360" height="850" loading="lazy" alt="Tampilan kelas Remaja di laptop"><img src="aset/layar-hp1.webp" width="585" height="1200" loading="lazy" alt="Pelajaran Tahan dulu di HP"><span class="ke">Lanjut ke checkout<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</div></section>
 
 <section class="pita jujur">
  <div class="kep"><h2>Cocok nggak buat kamu?</h2></div>
@@ -165,10 +165,10 @@ footer{padding:2.2rem var(--sisi) 2.6rem;display:grid;gap:.5rem;font-size:.95rem
  </div>
 </section>
 
-<section class="akhir"><div><h2>Nanti sore bisa ada yang kesel lagi. Kali ini kalimatnya udah ada.</h2><a class="btn beli" href="#harga">Beli sekarang</a></div><img src="aset/beranda.webp" loading="lazy" alt="Keluarga duduk bareng di bukit rumput"></section>
+<section class="akhir"><div><h2>Nanti sore bisa ada yang kesel lagi. Kali ini kalimatnya udah ada.</h2><a class="btn beli" href="/checkout">Beli sekarang</a></div><img src="aset/beranda.webp" loading="lazy" alt="Keluarga duduk bareng di bukit rumput"></section>
 </main>
 <footer><b>Atur Emosi</b><p>Bahan belajar buat keluarga. Bukan terapi dan bukan diagnosis. Kalau khawatir sama kondisi anak atau diri sendiri, ngobrol sama dokter atau psikolog.</p><p id="wa" hidden><a>Tanya lewat WhatsApp</a></p></footer>
-<div class="lekat"><a class="btn beli" href="#harga">Beli sekarang</a></div>
+<div class="lekat"><a class="btn beli" href="/checkout">Beli sekarang</a></div>
 
 <script>
 // ===== ATUR DI SINI (sumber/lp.html, terus jalanin: node bangun-lp.js) =====
@@ -203,10 +203,10 @@ if (siap) {
   const u = new URL(ATUR.checkout, location.href); new URLSearchParams(ekor).forEach((v, k) => u.searchParams.set(k, v));   // utm & fbclid ikut ke checkout
   document.body.classList.add('ada-beli');
   $('#bayar').innerHTML = kotakHarga + `<a class="btn beli">Beli sekarang</a><p>Habis bayar, kamu dapat link kelas dan kode aksesnya.</p>`;
-  $$('.beli').forEach(a => { if (a.closest('#bayar,.lekat')) { a.href = u; } });
+  $$('.beli').forEach(a => { a.href = u; });
   // begitu harga mau kelihatan atau tombol beli disentuh, file form checkout diunduh duluan, jadi pas dibuka formnya udah siap
   let hangat = false; const siapin = () => { if (hangat || navigator.connection?.saveData) return; hangat = true; for (const [href, as] of [[u.pathname, 'document'], ['https://cache.form.id/embed-form.js', 'script'], ['https://lebihfit.form.id/app.js', 'script'], ['https://lebihfit.form.id/css/app.css', 'style']]) document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href, as })); };
-  if (location.protocol !== 'file:') { new IntersectionObserver((E, o) => E.some(x => x.isIntersecting) && (siapin(), o.disconnect()), { rootMargin: '1200px' }).observe($('#harga')); $$('.beli').forEach(a => ['pointerover', 'touchstart', 'focus'].forEach(k => a.addEventListener(k, siapin, { once: true, passive: true }))); }
+  if (location.protocol !== 'file:') { addEventListener('load', () => setTimeout(() => /^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType) || siapin(), 1500)); new IntersectionObserver((E, o) => E.some(x => x.isIntersecting) && (siapin(), o.disconnect()), { rootMargin: '1200px' }).observe($('#harga')); $$('.beli').forEach(a => ['pointerover', 'touchstart', 'focus'].forEach(k => a.addEventListener(k, siapin, { once: true, passive: true }))); }
 } else { $('#bayar').innerHTML = (harga ? kotakHarga : '') + '<span class="btn tutup">Segera dibuka</span>'; }
 if (ATUR.wa) { $('#wa').hidden = false; $('#wa a').href = 'https://wa.me/' + ATUR.wa; }
 if (ATUR.pixel && location.protocol !== 'file:') { const f = window.fbq = function () { f.callMethod ? f.callMethod(...arguments) : f.queue.push(arguments); }; window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = []; f.disablePushState = true; const s = document.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; document.head.append(s); fbq('init', ATUR.pixel); fbq('track', 'PageView'); fbq('track', 'ViewContent', { content_name: 'Atur Emosi', content_type: 'product', value: +harga.replace(/\D/g, ''), currency: 'IDR' }); }
