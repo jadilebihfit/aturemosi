@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /akseslms
+Disallow: /ebook/
+Allow: /
