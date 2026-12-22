@@ -46,7 +46,7 @@ html,body{overflow-x:clip}body{margin:0!important;padding:0!important;background
      buka checkout = AddPaymentInfo, form terkirim = InitiateCheckout, lunas = Purchase (diatur di form.id, bukan di sini).
      Token Conversions API JANGAN ditaruh di sini, semua orang bisa baca. Tempatnya di dashboard form.id -->
 <script>
-const PIXEL = '1540487164851975', BARANG = { content_name: 'Atur Emosi', value: Date.now() < Date.parse('2027-01-01T00:00:00+07:00') ? 129000 : 399000, currency: 'IDR', num_items: 1 };
+const PIXEL = '1540487164851975', BARANG = { content_name: 'Atur Emosi', value: 99000, currency: 'IDR', num_items: 1 };
 {
   const q = new URLSearchParams(location.search).get('fbclid'); if (q && !/_fbc=/.test(document.cookie)) document.cookie = `_fbc=fb.1.${Date.now()}.${q};path=/;max-age=7776000;SameSite=Lax`;
   let mulai = false, api = false;

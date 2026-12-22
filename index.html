@@ -58,7 +58,7 @@ header{position:sticky;top:0;z-index:9;background:#fff;display:flex;align-items:
 .dua{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem)}.dua h3{font-size:1.45rem;margin-bottom:1rem}.dua li{position:relative;padding:.55rem 0 .55rem 2.1rem}.dua svg{position:absolute;left:0;top:.8rem;width:1.3rem;height:1.3rem}
 
 .harga{background:var(--kuning);padding:clamp(2.5rem,5vw,5.5rem) var(--sisi)}.tiket{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:#fff;border-radius:2rem;overflow:hidden;box-shadow:0 1.5rem 3.5rem rgba(70,45,0,.2)}.paket{padding:clamp(1.75rem,3.5vw,3.75rem)}.paket li svg{color:#1C7A4C}.paket ul{display:grid;gap:.6rem;margin:1.4rem 0 1.8rem}.paket li{position:relative;padding-left:2rem;font-weight:600}.paket li svg{position:absolute;left:0;top:.25rem;width:1.25rem;height:1.25rem}
-.bayar{display:grid;gap:.9rem;justify-items:start}.bayar .angka{font-size:clamp(3rem,2rem + 3.4vw,5rem);font-weight:800;letter-spacing:-.045em;line-height:1}.batas{max-width:34ch;font-size:1.05rem}#promo{display:block;margin-top:.15rem}.bayar .btn{font-size:1.15rem;padding-inline:2.4rem}.bayar .btn.tutup{background:var(--ink);cursor:default}.bayar{border-top:1px solid #D5DCE5;padding-top:1.6rem}
+.bayar{display:grid;gap:.9rem;justify-items:start}.bayar .angka{font-size:clamp(3rem,2rem + 3.4vw,5rem);font-weight:800;letter-spacing:-.045em;line-height:1}.bayar .angka s{display:block;font-size:.42em;font-weight:700;letter-spacing:-.02em;color:var(--redup);text-decoration-thickness:.09em;margin-bottom:.15em}#promo s{color:var(--redup);font-weight:700}.batas{max-width:34ch;font-size:1.05rem}#promo{display:block;margin-top:.15rem}.bayar .btn{font-size:1.15rem;padding-inline:2.4rem}.bayar .btn.tutup{background:var(--ink);cursor:default}.bayar{border-top:1px solid #D5DCE5;padding-top:1.6rem}
 .pajang{position:relative;display:block;min-height:32rem;overflow:hidden;background:#FFEDB8;text-decoration:none}.pajang .ke{position:absolute;inset:auto 0 0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.75rem;padding:.9rem clamp(1.25rem,2.5vw,2.25rem);background:var(--ink);color:#fff;font-weight:800;font-size:1.15rem;line-height:1.25}.pajang .ke svg{flex:none;width:1.6rem;height:1.6rem;transition:transform .2s}.pajang:hover .ke svg{transform:translateX(.35rem)}.pajang:focus-visible{outline:4px solid var(--ink);outline-offset:-4px}.pajang img{position:absolute;height:auto;box-shadow:0 24px 60px rgba(70,45,0,.3)}.pajang img:first-child{width:118%;left:13%;top:calc(50% - 2.4rem);transform:translateY(-54%);border-radius:1.1rem}.pajang img+img{width:min(30%,13rem);left:6%;bottom:6.75rem;border-radius:1.3rem}
 .geser{display:none;gap:.6rem;margin:-.8rem 0 1.2rem}.geser button{width:3rem;height:3rem;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}.geser button:disabled{background:#D5DCE5;color:#7B879A;cursor:default}.geser svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .rapat{white-space:nowrap}
@@ -191,8 +191,9 @@ new IntersectionObserver(([e]) => { lihat = e.isIntersecting; ulang(); }, { thre
 <script>
 // ===== ATUR DI SINI (sumber/lp.html, terus jalanin: node bangun-lp.js) =====
 const ATUR = {
-  harga: 'Rp129.000',          // harga peluncuran, berlaku sampai tanggal di bawah
-  hargaNanti: 'Rp399.000',     // harga setelah itu. Halaman ganti sendiri pas tanggalnya, harga di checkout HARUS ikut diganti
+  harga: 'Rp99.000',           // harga sekarang. Harga di checkout (form.id + BARANG di checkout.html) HARUS sama
+  hargaCoret: 'Rp129.000',     // harga lama yang dicoret di samping harga. Kosong = nggak ada coretan
+  hargaNanti: '',              // isi (mis. 'Rp399.000') kalau mau halaman ganti harga sendiri di tanggal mulaiNanti
   mulaiNanti: '2027-01-01',    // tanggal harga baru mulai (jam 00.00 WIB)
   ket: '',                     // contoh: 'Sekali bayar'
   checkout: '/checkout',   // link halaman checkout. Kosong = harga tampil, tombolnya "Segera dibuka"
@@ -215,8 +216,9 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
 // pembayaran
 const batas = ATUR.hargaNanti ? Date.parse(ATUR.mulaiNanti + 'T00:00:00+07:00') : 0, sisa = Math.ceil((batas - Date.now()) / 864e5), promo = sisa > 0, harga = batas && !promo ? ATUR.hargaNanti : ATUR.harga;
 const tgl = n => new Date(batas + n * 864e5).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
-const siap = harga && ATUR.checkout, kotakHarga = `<p class="angka">${harga}</p>${promo ? `<p class="batas"><b>Harga peluncuran, sampai ${tgl(-1)}.</b> Mulai ${tgl(0)} jadi ${ATUR.hargaNanti}. ${sisa > 1 ? `Sisa ${sisa} hari lagi.` : 'Hari ini hari terakhir.'}</p>` : ''}${ATUR.ket ? `<p>${ATUR.ket}</p>` : ''}`;
-if (promo) $('#promo').innerHTML = `<b>${harga}</b> sampai ${tgl(-1)}, habis itu ${ATUR.hargaNanti}.`; else $('#promo').innerHTML = `<b>${harga}</b>`;
+const coret = ATUR.hargaCoret && harga === ATUR.harga ? `<s aria-label="Harga normal ${ATUR.hargaCoret}">${ATUR.hargaCoret}</s>` : '';
+const siap = harga && ATUR.checkout, kotakHarga = `<p class="angka">${coret}${harga}</p>${promo ? `<p class="batas"><b>Harga peluncuran, sampai ${tgl(-1)}.</b> Mulai ${tgl(0)} jadi ${ATUR.hargaNanti}. ${sisa > 1 ? `Sisa ${sisa} hari lagi.` : 'Hari ini hari terakhir.'}</p>` : ''}${ATUR.ket ? `<p>${ATUR.ket}</p>` : ''}`;
+if (promo) $('#promo').innerHTML = `<b>${harga}</b> sampai ${tgl(-1)}, habis itu ${ATUR.hargaNanti}.`; else $('#promo').innerHTML = `${coret} <b>${harga}</b>`;
 if (siap) {
   const u = new URL(ATUR.checkout, location.href); new URLSearchParams(ekor).forEach((v, k) => u.searchParams.set(k, v));   // utm & fbclid ikut ke checkout
   document.body.classList.add('ada-beli');
